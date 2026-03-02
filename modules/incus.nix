@@ -2,10 +2,13 @@
 {pkgs, ...}:
 
 {
-	virtualisation.incus.enable = true;
-	virtualisation.incus.ui.enable = true;
+	virtualisation.incus = {
+		enable = true;
+		ui.enable = true;
+	};
 	networking.nftables.enable = true;
 	networking.firewall.trustedInterfaces = [ "incusbr0" ];
+	networking.firewall.allowedTCPPorts = [ 8443 ];
 
 	virtualisation.incus.preseed = {
 	  networks = [
