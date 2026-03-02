@@ -5,6 +5,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./modules
     ];
 
 # BOOTLOADER :
@@ -38,7 +39,7 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
    users.users.maxx = {
      isNormalUser = true;
-     extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+     extraGroups = [ "wheel" "incus-admin" ]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [
        tree
      ];
@@ -51,7 +52,7 @@
    environment.systemPackages = with pkgs; [
      vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
      wget
-		 git
+     git
   ];
 
   # Enable the OpenSSH daemon.
